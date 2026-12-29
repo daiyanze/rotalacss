@@ -18,7 +18,38 @@ npm install rotala@preview
 
 - **Shapes** (`shapes/`): one file per component. Load `all.css`, or `base.css` and the ones the page uses.
 - **Themes** (`themes/`): values only. `soft` is the default; `quiet`, `ticket` and `newspaper` are there too. Each has a light and a dark side.
-- **Your own look**: one rule that sets variables. [THEMES.md](THEMES.md) lists every one.
+- **The HTML of each part**: [HTML.md](HTML.md).
+
+## A look of your own
+
+Start from `blank`, which has thin lines, text and nothing else: `<html data-ui="blank">` with `rotala/themes/blank.css`. Then
+
+- set variables in one rule: [THEMES.md](THEMES.md) lists every one; or
+- write the class again. `@import "rotala";` puts the shapes and `soft` in a layer, so a rule of yours counts over them, in any order:
+
+```css
+@import "rotala";
+@import "rotala/themes/blank.css" layer(rotala);
+
+.btn { border-radius: 3px; }
+```
+
+A reset that is in no layer counts over them too: put it in one before, `@layer reset, rotala;`.
+
+A theme for others to install is a package named `rotala-theme-…`; more parts, `rotala-extension-…`.
+
+## With Tailwind CSS 4
+
+Not needed, and at home beside it. `tailwind.css` makes utilities of the theme's values, `bg-surface`, `text-muted`, `rounded-lg`, which follow the theme and its dark side:
+
+```css
+@layer theme, base, rotala, components, utilities;
+@import "tailwindcss";
+@import "rotala";
+@import "rotala/tailwind.css";
+```
+
+It takes the place of Tailwind's own `rounded-sm`, `-md` and `-lg`.
 
 Dialogs, menus, calendars and tables also need keys, focus and state, which CSS cannot give: [dicranum](https://github.com/daiyanze/dicranum) has
 components for them, drawn with these shapes.

@@ -179,7 +179,10 @@ test.each(
 )("%s: text can be read (0 light, 1 dark: %d)", (name, at) => {
   const set = values(themes[name]),
     low: string[] = [];
-  const color = (v: string) => {
+  const color = (v: string): string => {
+    // one variable may be another: --ui-surface: var(--ui-bg)
+    const same = /^var\((--ui-[a-z-]+)\)$/.exec(set[v]);
+    if (same) return color(same[1]);
     const m = /^light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\)$/.exec(set[v]);
     if (!m) throw new Error(`${v} is not light-dark(#rrggbb, #rrggbb): ${set[v]}`);
     return m[at + 1];
@@ -261,3 +264,31 @@ test.each(
     expect(near).toEqual([]);
   },
 );
+
+test("tailwind.css names only variables that every theme sets", async () => {
+  const css = await Bun.file(join(root, "tailwind.css")).text();
+  expect(used(css).length).toBeGreaterThan(10);
+  expect(used(css).filter((v) => !globals.includes(v))).toEqual([]);
+});
+
+test("every class HTML.md writes has a rule in the shape it names, or in base.css", async () => {
+  const parts = (await Bun.file(join(root, "HTML.md")).text()).split(/^## /m).slice(1),
+    lost: string[] = [];
+  expect(parts.length).toBeGreaterThan(20);
+  for (const part of parts) {
+    const from = [...part.split("```")[0].matchAll(/`shapes\/([a-z]+)\.css`/g)].map((m) => m[1]),
+      css = ["base", ...from].map((f) => shapes[f]).join("");
+    expect(from.length).toBeGreaterThan(0);
+    for (const m of part.split("```html")[1].matchAll(/class="([^"]+)"/g))
+      for (const c of m[1].split(" "))
+        if (!css.includes(`.${c}`)) lost.push(`${part.split("\n")[0]}: ${c}`);
+  }
+  expect(lost).toEqual([]);
+});
+
+test("the package holds every CSS file and document at the top of the repository", async () => {
+  const { files } = await Bun.file(join(root, "package.json")).json(),
+    here = readdirSync(root).filter((f) => /\.(css|md)$/.test(f) && f !== "README.md");
+  expect(here).toContain("rotala.css");
+  expect(here.filter((f) => !files.includes(f))).toEqual([]);
+});

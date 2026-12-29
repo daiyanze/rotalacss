@@ -22,13 +22,18 @@
   "sideEffects": [
     "*.css"
   ],
+  "style": "./rotala.css",
   "exports": {
+    ".": "./rotala.css",
     "./package.json": "./package.json",
     "./*.css": "./*.css"
   },
   "files": [
+    "rotala.css",
+    "tailwind.css",
     "shapes",
     "themes",
+    "HTML.md",
     "THEMES.md",
     "ORIGIN.md"
   ],

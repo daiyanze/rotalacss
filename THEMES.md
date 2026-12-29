@@ -41,9 +41,13 @@ One rule that sets variables. Colours are `light-dark(light, dark)`, so there is
 - A component's variable gets its default where it is used, `var(--sel-r, var(--ui-r-md))`, never in `:root`: set there, it would hold the page's
   value and a theme on a part of the page could not change it.
 
+`themes/blank.css` is the one to copy: thin lines, no corners, no shadows, no movement.
+
 light-dark() needs Chrome 123, Firefox 120 or Safari 17.5, all out by May 2024.
 
 ## Beside Tailwind CSS
+
+`rotala/tailwind.css` makes utilities of the variables below ([README.md](README.md)). Without it:
 
 Both can be on one page, and neither needs a setting. Load them in any order:
 
