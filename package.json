@@ -13,9 +13,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/daiyanze/rotala.git"
+    "url": "git+https://github.com/daiyanze/rotalacss.git"
   },
-  "bugs": "https://github.com/daiyanze/rotala/issues",
+  "bugs": "https://github.com/daiyanze/rotalacss/issues",
   "license": "MIT",
   "type": "module",
   "packageManager": "bun@1.4.5",
