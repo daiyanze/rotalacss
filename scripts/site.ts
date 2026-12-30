@@ -170,6 +170,7 @@ export const page = async () => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rotala: a design system in plain CSS</title>
 <meta name="description" content="${esc(pkg.description)}">
+<link rel="canonical" href="https://rotalacss.com/">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="rotala.css">
 <link rel="stylesheet" href="site.css">
@@ -254,6 +255,8 @@ if (import.meta.main) {
     Bun.write(join(out, "index.html"), await page()),
     Bun.write(join(out, "rotala.css"), await styles()),
     Bun.write(join(out, "site.css"), await read("site/site.css")),
+    // for Cloudflare: where the addresses of the site for Rotala 0.0.x lead now
+    Bun.write(join(out, "_redirects"), await read("site/_redirects")),
   ]);
   console.log(`${out}: ${(await parts()).length} parts, ${themeNames().length} themes`);
 }
