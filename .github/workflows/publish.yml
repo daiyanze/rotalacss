@@ -1,6 +1,6 @@
-# To npm, by itself: a push to develop publishes a preview (npm install rotalacss@preview), a push to master the version in package.json, when npm does
+# To npm, by itself: a push to develop publishes a preview (bun add rotalacss@preview), a push to master the version in package.json, when npm does
 # not have it yet, and tags it. scripts/release.ts decides. npm knows this repository and the name of this file (npmjs.com, rotalacss, Settings, Trusted
-# Publisher), so there is no token to keep; renaming the file stops it.
+# Publisher), so there is no token to keep; renaming the file stops it. scripts/publish.ts gets one for the hour.
 name: publish
 on:
   push:
@@ -29,20 +29,21 @@ jobs:
         with: { name: package, path: dist/tgz/*.tgz, if-no-files-found: error }
   ci:
     uses: ./.github/workflows/ci.yml
-  # apart from the rest, so that no code but npm's runs where publishing is allowed
+  # apart from the rest, and with nothing installed, so that only Bun and scripts/publish.ts run where publishing is allowed
   npm:
     needs: [pack, ci]
     if: needs.pack.outputs.version
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
       id-token: write
     steps:
-      - uses: actions/setup-node@v6
-        with: { node-version: 24, package-manager-cache: false }
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
       - uses: actions/download-artifact@v8
-        with: { name: package }
-      - run: npm publish ./*.tgz --tag "$TAG" --access public
+        with: { name: package, path: dist/tgz }
+      - run: bun scripts/publish.ts dist/tgz/*.tgz "$TAG"
         env:
           TAG: ${{ needs.pack.outputs.tag }}
   tag:

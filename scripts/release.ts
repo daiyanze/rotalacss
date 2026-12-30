@@ -90,11 +90,12 @@ if (import.meta.main) {
   if (is && flag === "--pack") {
     const to = resolve(folder);
     await mkdir(to, { recursive: true });
-    const p = Bun.spawn(
-      ["npm", "pack", "--silent", await writePackage(is.version), "--pack-destination", to],
-      { stderr: "inherit" },
-    );
-    if (await p.exited) throw new Error("npm pack failed");
+    const p = Bun.spawn(["bun", "pm", "pack", "--quiet", "--destination", to], {
+      cwd: await writePackage(is.version),
+      stdout: "ignore",
+      stderr: "inherit",
+    });
+    if (await p.exited) throw new Error("bun pm pack failed");
   }
   if (process.env.GITHUB_OUTPUT)
     await appendFile(
