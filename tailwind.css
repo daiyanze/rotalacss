@@ -1,0 +1,17 @@
+/* the theme's values as Tailwind 4 utilities: bg-surface, text-muted, rounded-md … follow the theme and its dark side */
+@theme inline {
+  --color-page: var(--ui-bg);
+  --color-surface: var(--ui-surface);
+  --color-field: var(--ui-field);
+  --color-ink: var(--ui-fg);
+  --color-muted: var(--ui-muted);
+  --color-line: var(--ui-line);
+  --color-accent: var(--ui-accent);
+  --color-on-accent: var(--ui-on-accent);
+  --color-good: var(--ui-good);
+  --color-warn: var(--ui-warn);
+  --color-bad: var(--ui-bad);
+  --radius-sm: var(--ui-r-sm);
+  --radius-md: var(--ui-r-md);
+  --radius-lg: var(--ui-r-lg);
+}

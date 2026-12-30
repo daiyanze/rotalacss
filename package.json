@@ -1,15 +1,54 @@
 {
   "name": "rotalacss",
+  "version": "0.1.0",
   "private": true,
-  "devDependencies": {
-    "lerna": "^3.20.2"
+  "description": "A design system in plain CSS: shapes for components, themes that only set variables, light and dark. No JavaScript, no build step.",
+  "keywords": [
+    "css",
+    "design-system",
+    "components",
+    "themes",
+    "dark-mode",
+    "rotala"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daiyanze/rotalacss.git"
   },
-  "workspaces": [
-    "packages/*"
+  "bugs": "https://github.com/daiyanze/rotalacss/issues",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "sideEffects": [
+    "*.css"
+  ],
+  "style": "./rotala.css",
+  "exports": {
+    ".": "./rotala.css",
+    "./package.json": "./package.json",
+    "./*.css": "./*.css"
+  },
+  "files": [
+    "rotala.css",
+    "tailwind.css",
+    "shapes",
+    "themes",
+    "CHANGES.md",
+    "HTML.md",
+    "THEMES.md",
+    "ORIGIN.md"
   ],
   "scripts": {
-    "publish": "lerna publish",
-    "publish-canary": "lerna publish --canary",
-    "prepare": "lerna run prepare"
+    "format": "biome format --write",
+    "format:check": "biome format",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "site": "bun scripts/site.ts",
+    "check": "bun run format:check && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "1.4.5",
+    "typescript": "7.1.2"
   }
 }

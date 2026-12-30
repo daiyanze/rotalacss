@@ -1,0 +1,23 @@
+// The site on Cloudflare: the files of dist/site and no Worker script. .github/workflows/site.yml deploys it.
+{
+  "name": "rotalacss",
+  "compatibility_date": "2026-12-30",
+  "assets": { "directory": "./dist/site" },
+  // Cloudflare has to hold the DNS of rotalacss.com. A deploy from CI asks to replace
+  // the records both names have there, but Cloudflare may refuse (error 100117): then delete those records and run it again.
+  "routes": [
+    { "pattern": "rotalacss.com", "custom_domain": true },
+    { "pattern": "www.rotalacss.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  // what develop says, before it is released: `wrangler deploy --env staging`. It has none of the names above, only its address on workers.dev,
+  // which site/_headers keeps out of search engines.
+  "env": {
+    "staging": {
+      "name": "rotalacss-staging",
+      "routes": [],
+      "workers_dev": true
+    }
+  }
+}

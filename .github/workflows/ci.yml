@@ -1,0 +1,21 @@
+name: ci
+on:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # master publishes what it gets, so say it before the merge: the changes have a version
+      - if: github.base_ref == 'master'
+        run: bun scripts/release.ts master
+      - run: bun run check
