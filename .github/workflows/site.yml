@@ -1,35 +1,29 @@
-# The site, to GitHub Pages: a push to master publishes what `bun run site` makes, so it says what the last release says. Pages has to take its site
-# from here (repository Settings, Pages, Source: GitHub Actions).
+# The site, to rotalacss.com on Cloudflare: a push to master publishes what `bun run site` makes, so it says what the last release says. wrangler.jsonc
+# says where to. Needs two secrets: CLOUDFLARE_ACCOUNT_ID, and CLOUDFLARE_API_TOKEN (Cloudflare's policy "Edit Cloudflare Workers", for this account and zone only).
 name: site
 on:
   push:
     branches: [master]
-  workflow_dispatch:
 permissions:
   contents: read
+# one at a time, and never stopped half way
 concurrency:
   group: site
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment:
+      name: site
+      url: https://rotalacss.com
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
+      # it needs nothing installed
       - run: bun run site
-      - uses: actions/upload-pages-artifact@v5
-        with: { path: dist/site }
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, package-manager-cache: false }
+      - run: npx --yes wrangler@4.177.0 deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

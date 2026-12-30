@@ -1,0 +1,13 @@
+// The site on Cloudflare: the files of dist/site and no Worker script. .github/workflows/site.yml deploys it.
+{
+  "name": "rotalacss",
+  "compatibility_date": "2026-12-30",
+  "assets": { "directory": "./dist/site" },
+  // Cloudflare has to hold the DNS of rotalacss.com. A deploy from CI takes both names over from whatever they point to.
+  "routes": [
+    { "pattern": "rotalacss.com", "custom_domain": true },
+    { "pattern": "www.rotalacss.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
