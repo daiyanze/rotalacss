@@ -59,3 +59,6 @@ components for them, drawn with these shapes.
 
 `bun install`, then `bun run check`: layout of the code, types, and the rules of the themes (every variable set, no colour in a shape, text that can be
 read in light and dark, chart colours a colour-blind reader can tell apart).
+
+Changes go to `develop`, with a line in [CHANGES.md](CHANGES.md); every push there publishes `rotalacss@preview`. To release: on `develop`, turn “未发布” in CHANGES.md
+into the version and the date, write the version in package.json, and merge `develop` into `master`. Nobody runs `npm publish`.
