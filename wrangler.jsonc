@@ -3,7 +3,8 @@
   "name": "rotalacss",
   "compatibility_date": "2026-12-30",
   "assets": { "directory": "./dist/site" },
-  // Cloudflare has to hold the DNS of rotalacss.com. A deploy from CI takes both names over from whatever they point to.
+  // Cloudflare has to hold the DNS of rotalacss.com. A name that still has a record
+  // of its own there (CNAME, A) stops the deploy with error 100117: delete that record first.
   "routes": [
     { "pattern": "rotalacss.com", "custom_domain": true },
     { "pattern": "www.rotalacss.com", "custom_domain": true }
