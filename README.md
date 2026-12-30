@@ -4,7 +4,7 @@ A design system in plain CSS. Write HTML with its class names and it has a look;
 There is no JavaScript in it and nothing to build.
 
 ```sh
-bun add rotalacss@preview
+bun add rotalacss
 ```
 
 ```html

@@ -5,6 +5,8 @@
 
 ## 未发布
 
+## 0.1.0 · 2026-12-30
+
 - 全部重写：纯 CSS 的设计系统，不再依赖 Tailwind。和 npm 上的 `rotala` 0.0.x 不兼容。
 - 组件的样式在 `shapes/`，主题在 `themes/`：`soft`（默认）、`quiet`、`ticket`、`newspaper`，各有浅色和深色。来自 dicranum 0.2.1。
 - 新增 `blank` 主题：只有细线和文字，从这里开始做自己的样子。
