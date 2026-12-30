@@ -257,6 +257,7 @@ if (import.meta.main) {
     Bun.write(join(out, "site.css"), await read("site/site.css")),
     // for Cloudflare: where the addresses of the site for Rotala 0.0.x lead now
     Bun.write(join(out, "_redirects"), await read("site/_redirects")),
+    Bun.write(join(out, "_headers"), await read("site/_headers")),
   ]);
   console.log(`${out}: ${(await parts()).length} parts, ${themeNames().length} themes`);
 }

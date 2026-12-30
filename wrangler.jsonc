@@ -9,5 +9,14 @@
     { "pattern": "www.rotalacss.com", "custom_domain": true }
   ],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  // what develop says, before it is released: `wrangler deploy --env staging`. It has none of the names above, only its address on workers.dev,
+  // which site/_headers keeps out of search engines.
+  "env": {
+    "staging": {
+      "name": "rotalacss-staging",
+      "routes": [],
+      "workers_dev": true
+    }
+  }
 }
