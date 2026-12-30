@@ -1,0 +1,35 @@
+# The site, to GitHub Pages: a push to master publishes what `bun run site` makes, so it says what the last release says. Pages has to take its site
+# from here (repository Settings, Pages, Source: GitHub Actions).
+name: site
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run site
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist/site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

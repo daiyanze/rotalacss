@@ -42,6 +42,7 @@
     "format:check": "biome format",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "site": "bun scripts/site.ts",
     "check": "bun run format:check && bun run typecheck && bun run test"
   },
   "devDependencies": {
