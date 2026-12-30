@@ -4,12 +4,12 @@ A design system in plain CSS. Write HTML with its class names and it has a look;
 There is no JavaScript in it and nothing to build.
 
 ```sh
-npm install rotala@preview
+npm install rotalacss@preview
 ```
 
 ```html
-<link rel="stylesheet" href="rotala/shapes/all.css">
-<link rel="stylesheet" href="rotala/themes/soft.css">
+<link rel="stylesheet" href="rotalacss/shapes/all.css">
+<link rel="stylesheet" href="rotalacss/themes/soft.css">
 
 <body class="ui-page">
   <button class="btn" data-kind="main" type="button">New order</button>
@@ -22,14 +22,14 @@ npm install rotala@preview
 
 ## A look of your own
 
-Start from `blank`, which has thin lines, text and nothing else: `<html data-ui="blank">` with `rotala/themes/blank.css`. Then
+Start from `blank`, which has thin lines, text and nothing else: `<html data-ui="blank">` with `rotalacss/themes/blank.css`. Then
 
 - set variables in one rule: [THEMES.md](THEMES.md) lists every one; or
-- write the class again. `@import "rotala";` puts the shapes and `soft` in a layer, so a rule of yours counts over them, in any order:
+- write the class again. `@import "rotalacss";` puts the shapes and `soft` in a layer, so a rule of yours counts over them, in any order:
 
 ```css
-@import "rotala";
-@import "rotala/themes/blank.css" layer(rotala);
+@import "rotalacss";
+@import "rotalacss/themes/blank.css" layer(rotala);
 
 .btn { border-radius: 3px; }
 ```
@@ -45,8 +45,8 @@ Not needed, and at home beside it. `tailwind.css` makes utilities of the theme's
 ```css
 @layer theme, base, rotala, components, utilities;
 @import "tailwindcss";
-@import "rotala";
-@import "rotala/tailwind.css";
+@import "rotalacss";
+@import "rotalacss/tailwind.css";
 ```
 
 It takes the place of Tailwind's own `rounded-sm`, `-md` and `-lg`.

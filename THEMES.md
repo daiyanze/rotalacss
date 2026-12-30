@@ -7,10 +7,10 @@ Three layers, of which two are here:
 - **Theme** (`themes/`): values for the variables, nothing else.
 
 ```html
-<link rel="stylesheet" href="rotala/shapes/all.css">     <!-- or data.css: the table, the filters and the charts; ai.css: a talk with a model; or base.css and the ones the page uses -->
-<link rel="stylesheet" href="rotala/themes/soft.css">    <!-- the look when no theme is named; every page loads it -->
-<link rel="stylesheet" href="rotala/themes/quiet.css">   <!-- the others: only the ones the page uses -->
-<link rel="stylesheet" href="rotala/themes/ticket.css">
+<link rel="stylesheet" href="rotalacss/shapes/all.css">     <!-- or data.css: the table, the filters and the charts; ai.css: a talk with a model; or base.css and the ones the page uses -->
+<link rel="stylesheet" href="rotalacss/themes/soft.css">    <!-- the look when no theme is named; every page loads it -->
+<link rel="stylesheet" href="rotalacss/themes/quiet.css">   <!-- the others: only the ones the page uses -->
+<link rel="stylesheet" href="rotalacss/themes/ticket.css">
 <html data-ui="ticket" data-theme="dark" data-density="compact">
 ```
 
@@ -47,14 +47,14 @@ light-dark() needs Chrome 123, Firefox 120 or Safari 17.5, all out by May 2024.
 
 ## Beside Tailwind CSS
 
-`rotala/tailwind.css` makes utilities of the variables below ([README.md](README.md)). Without it:
+`rotalacss/tailwind.css` makes utilities of the variables below ([README.md](README.md)). Without it:
 
 Both can be on one page, and neither needs a setting. Load them in any order:
 
 ```css
 @import "tailwindcss";
-@import "rotala/shapes/all.css";
-@import "rotala/themes/soft.css";
+@import "rotalacss/shapes/all.css";
+@import "rotalacss/themes/soft.css";
 ```
 
 - Tailwind's reset (preflight) takes the margins, borders and list marks of every element. Rotala's parts say theirs themselves, so none of them moves. Your own `<h1>`, `<p>` and
@@ -65,8 +65,8 @@ Both can be on one page, and neither needs a setting. Load them in any order:
 ```css
 @layer theme, base, rotala, components, utilities;
 @import "tailwindcss";
-@import "rotala/shapes/all.css" layer(rotala);
-@import "rotala/themes/soft.css" layer(rotala);
+@import "rotalacss/shapes/all.css" layer(rotala);
+@import "rotalacss/themes/soft.css" layer(rotala);
 ```
 
 - Rotala follows the system's light or dark, and it says `color-scheme: light dark` for the page. If your own part of the page has no dark look, write `<html data-theme="light">`. If it has, let Tailwind's `dark:` follow the same attribute:

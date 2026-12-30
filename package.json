@@ -1,5 +1,5 @@
 {
-  "name": "rotala",
+  "name": "rotalacss",
   "version": "0.1.0",
   "private": true,
   "description": "A design system in plain CSS: shapes for components, themes that only set variables, light and dark. No JavaScript, no build step.",
