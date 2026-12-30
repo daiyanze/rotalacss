@@ -61,4 +61,5 @@ components for them, drawn with these shapes.
 read in light and dark, chart colours a colour-blind reader can tell apart).
 
 Changes go to `develop`, with a line in [CHANGES.md](CHANGES.md); every push there publishes `rotalacss@preview`. To release: on `develop`, turn “未发布” in CHANGES.md
-into the version and the date, write the version in package.json, and merge `develop` into `master`. Nobody publishes by hand.
+into the version and the date, write the version in package.json, and merge `develop` into `master`. That publishes to npm, tags the version and makes its
+GitHub Release with those words. Nobody publishes by hand.
