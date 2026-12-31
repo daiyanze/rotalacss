@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Rotala</title>
+  <defs><path id="leaf" d="M32 30.55L23.15 18.37A10.94 10.94 0 1 1 40.85 18.37Z"/></defs>
+  <g transform="rotate(18 32 32)">
+    <use href="#leaf" fill="#C08E3F"/>
+    <use href="#leaf" fill="#E3BF7A" transform="translate(12.78 1.1) scale(0.67)"/>
+    <use href="#leaf" fill="#F2DDAE" transform="translate(25.18 2.16) scale(0.35)"/>
+  </g>
+  <g transform="rotate(90 32 32)">
+    <use href="#leaf" fill="#C77C50"/>
+    <use href="#leaf" fill="#E8B48C" transform="translate(12.78 1.1) scale(0.67)"/>
+    <use href="#leaf" fill="#F5D6BC" transform="translate(25.18 2.16) scale(0.35)"/>
+  </g>
+  <g transform="rotate(162 32 32)">
+    <use href="#leaf" fill="#2F6A50"/>
+    <use href="#leaf" fill="#7FA88F" transform="translate(12.78 1.1) scale(0.67)"/>
+    <use href="#leaf" fill="#B5CDB6" transform="translate(25.18 2.16) scale(0.35)"/>
+  </g>
+  <g transform="rotate(234 32 32)">
+    <use href="#leaf" fill="#2F6A50"/>
+    <use href="#leaf" fill="#7FA88F" transform="translate(12.78 1.1) scale(0.67)"/>
+    <use href="#leaf" fill="#B5CDB6" transform="translate(25.18 2.16) scale(0.35)"/>
+  </g>
+  <g transform="rotate(306 32 32)">
+    <use href="#leaf" fill="#2F6A50"/>
+    <use href="#leaf" fill="#7FA88F" transform="translate(12.78 1.1) scale(0.67)"/>
+    <use href="#leaf" fill="#B5CDB6" transform="translate(25.18 2.16) scale(0.35)"/>
+  </g>
+</svg>
