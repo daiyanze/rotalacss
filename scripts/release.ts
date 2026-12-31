@@ -1,7 +1,7 @@
 /**
  * What a push publishes to npm (.github/workflows/publish.yml). master: the version in package.json, as "latest", when npm does not have it yet.
  * develop: a preview of the version to come, as "preview", at every push. bun scripts/release.ts master|develop says which; --pack <folder> writes
- * the package there too.
+ * the package there too. bun scripts/release.ts notes <version> prints what CHANGES.md says about it, for its GitHub Release.
  */
 import { appendFile, cp, mkdir, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -17,6 +17,13 @@ export function splitNotes(md: string): Record<string, string> {
     out[head.startsWith("未发布") ? "next" : head.trim().split(/\s/)[0]] = rest.join("\n").trim();
   }
   return out;
+}
+
+/** What CHANGES.md says about one version. */
+export function notesOf(md: string, version: string): string {
+  const said = splitNotes(md)[version];
+  if (!said) throw new Error(`CHANGES.md has no words for ${version}`);
+  return said;
 }
 
 /** number: the version in package.json. published: what npm has. notes: CHANGES.md. run: a number that only grows. null: nothing to publish. */
@@ -44,7 +51,7 @@ export function release(
       `CHANGES.md still has changes under “未发布”. Give them a version and a date there, and write the same version in package.json (now ${number}${out ? ", which npm has" : ""})`,
     );
   if (out) return null;
-  if (!said[number]) throw new Error(`CHANGES.md has no words for ${number}`);
+  notesOf(notes, number);
   return { version: number, tag: "latest" };
 }
 
@@ -74,7 +81,9 @@ export async function writePackage(version: string, out = join(root, "dist/npm")
   return out;
 }
 
-if (import.meta.main) {
+if (import.meta.main && process.argv[2] === "notes") {
+  console.log(notesOf(await Bun.file(join(root, "CHANGES.md")).text(), process.argv[3] ?? ""));
+} else if (import.meta.main) {
   const [branch = "", flag, folder] = process.argv.slice(2),
     { name, version } = await Bun.file(join(root, "package.json")).json(),
     is = release(
