@@ -1,10 +1,10 @@
-# The site, on Cloudflare: a push to master publishes what `bun run site` makes to rotalacss.com, so it says what the last release says; a push to develop
+# The site, on Cloudflare: a push to main publishes what `bun run site` makes to rotalacss.com, so it says what the last release says; a push to develop
 # to rotalacss-staging, on workers.dev. wrangler.jsonc has both. Needs two secrets: CLOUDFLARE_ACCOUNT_ID, and CLOUDFLARE_API_TOKEN (Cloudflare's policy
 # "Edit Cloudflare Workers", for this account and zone only).
 name: site
 on:
   push:
-    branches: [master, develop]
+    branches: [main, develop]
 permissions:
   contents: read
 # one at a time, and never stopped half way
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: ${{ github.ref_name == 'master' && 'site' || 'staging' }}
+      name: ${{ github.ref_name == 'main' && 'site' || 'staging' }}
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
@@ -26,6 +26,6 @@ jobs:
         run: bunx wrangler@4.177.0 deploy --env="$TO" | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           # none is rotalacss.com
-          TO: ${{ github.ref_name != 'master' && 'staging' || '' }}
+          TO: ${{ github.ref_name != 'main' && 'staging' || '' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

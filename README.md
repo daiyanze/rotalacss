@@ -61,5 +61,8 @@ components for them, drawn with these shapes.
 read in light and dark, chart colours a colour-blind reader can tell apart).
 
 Changes go to `develop`, with a line in [CHANGES.md](CHANGES.md); every push there publishes `rotalacss@preview`. To release: on `develop`, turn “未发布” in CHANGES.md
-into the version and the date, write the version in package.json, and merge `develop` into `master`. That publishes to npm, tags the version and makes its
-GitHub Release with those words. Nobody publishes by hand.
+into the version and the date, write the version in package.json, and merge `develop` into `main`. That publishes to npm, tags the version and makes its
+GitHub Release with those words.
+
+`bun run package` writes the package as npm gets it to `dist/npm`, with the version in package.json. Nobody publishes by hand, unless the workflow is
+broken: then `bun run package`, and `bun publish --access public` in `dist/npm`, with a token of npm in `NPM_CONFIG_TOKEN`.
