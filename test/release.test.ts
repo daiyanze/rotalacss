@@ -3,7 +3,7 @@ import { expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { release, writePackage } from "../scripts/release";
+import { notesOf, release, writePackage } from "../scripts/release";
 
 const done = "# 更改\n\n## 0.2.0 · 2027-01-05\n\n- b\n\n## 0.1.0 · 2026-12-29\n\n- a\n",
   open = done.replace("## 0.2.0 · 2027-01-05", "## 未发布");
@@ -20,22 +20,28 @@ test("develop: a preview above the last version and below the next", () => {
   expect(release("develop", "0.1.0", ["0.1.0", "0.1.1-preview.12"], open, 12)).toBeNull();
 });
 
-test("master: the version in package.json, once", () => {
-  expect(release("master", "0.2.0", ["0.1.0", "0.2.0-preview.13"], done, 14)).toEqual({
+test("main: the version in package.json, once", () => {
+  expect(release("main", "0.2.0", ["0.1.0", "0.2.0-preview.13"], done, 14)).toEqual({
     version: "0.2.0",
     tag: "latest",
   });
-  expect(release("master", "0.2.0", ["0.2.0"], done, 15)).toBeNull();
+  expect(release("main", "0.2.0", ["0.2.0"], done, 15)).toBeNull();
   // a heading with nothing under it yet
   const empty = done.replace("## 0.2.0", "## 未发布\n\n## 0.2.0");
-  expect(release("master", "0.2.0", [], empty, 16)?.version).toBe("0.2.0");
+  expect(release("main", "0.2.0", [], empty, 16)?.version).toBe("0.2.0");
 });
 
-test("master: changes without a version, and a version without words, stop it", () => {
-  expect(() => release("master", "0.1.0", ["0.1.0"], open, 1)).toThrow("未发布");
-  expect(() => release("master", "0.3.0", ["0.1.0"], done, 1)).toThrow("no words for 0.3.0");
-  expect(() => release("master", "0.3.0-beta", [], done, 1)).toThrow("plain version");
+test("main: changes without a version, and a version without words, stop it", () => {
+  expect(() => release("main", "0.1.0", ["0.1.0"], open, 1)).toThrow("未发布");
+  expect(() => release("main", "0.3.0", ["0.1.0"], done, 1)).toThrow("no words for 0.3.0");
+  expect(() => release("main", "0.3.0-beta", [], done, 1)).toThrow("plain version");
   expect(() => release("claude/x", "0.2.0", [], done, 1)).toThrow("nothing is published");
+});
+
+test("the GitHub Release says what CHANGES.md says about that version, and nothing else", () => {
+  expect(notesOf(done, "0.2.0")).toBe("- b");
+  expect(notesOf(done, "0.1.0")).toBe("- a");
+  expect(() => notesOf(done, "0.3.0")).toThrow("no words for 0.3.0");
 });
 
 test("before the first version: a preview of it", () => {

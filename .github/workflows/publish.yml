@@ -1,10 +1,10 @@
-# To npm, by itself: a push to develop publishes a preview (bun add rotalacss@preview), a push to master the version in package.json, when npm does
-# not have it yet, and tags it. scripts/release.ts decides. npm knows this repository and the name of this file (npmjs.com, rotalacss, Settings, Trusted
+# To npm, by itself: a push to develop publishes a preview (bun add rotalacss@preview), a push to main the version in package.json, when npm does
+# not have it yet, tags it and makes its GitHub Release, with its words from CHANGES.md. scripts/release.ts decides. npm knows this repository and the name of this file (npmjs.com, rotalacss, Settings, Trusted
 # Publisher), so there is no token to keep; renaming the file stops it. scripts/publish.ts gets one for the hour.
 name: publish
 on:
   push:
-    branches: [master, develop]
+    branches: [main, develop]
 permissions:
   contents: read
 # one at a time, and never stopped half way
@@ -46,17 +46,25 @@ jobs:
       - run: bun scripts/publish.ts dist/tgz/*.tgz "$TAG"
         env:
           TAG: ${{ needs.pack.outputs.tag }}
-  tag:
+  # when only this fails, "Re-run failed jobs" finishes it: what is there already stays as it is
+  github:
     needs: [pack, npm]
     if: needs.pack.outputs.tag == 'latest'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.pack.outputs.version }}
+      TAG: v${{ needs.pack.outputs.version }}
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: v${{ needs.pack.outputs.version }}
-        run: |
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - run: |
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent; then exit; fi
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
+      - run: |
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --silent; then exit; fi
+          bun scripts/release.ts notes "$VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
