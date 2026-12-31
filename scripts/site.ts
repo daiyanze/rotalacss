@@ -171,14 +171,16 @@ export const page = async () => {
 <title>Rotala: a design system in plain CSS</title>
 <meta name="description" content="${esc(pkg.description)}">
 <link rel="canonical" href="https://rotalacss.com/">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="rotala.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="ui-page">
 <a class="btn site-skip" href="#main">Skip to the page</a>
 <header class="site-bar">
-  <a class="site-name" href="#main">Rotala</a>
+  <a class="site-name" href="#main"><img src="/icon.svg" alt="" width="28" height="28">Rotala</a>
   ${choice("theme", "Theme", themeNames())}
   ${choice("mode", "Light or dark", ["system", "light", "dark"])}
   ${choice("density", "Density", ["normal", "compact", "roomy"])}
@@ -247,6 +249,8 @@ export const styles = async () => {
   return [...(await Promise.all(shapes.map(read))), ...themes, ...picked].join("\n");
 };
 
+/* Besides these two, the site is the files in site/ as they are: site.css; icon.svg, and favicon.svg, the same with fewer tones and wider gaps for 32px and
+   less, which favicon.ico has as pixels; and for Cloudflare _headers and _redirects, which says where the addresses of the site for Rotala 0.0.x lead now. */
 if (import.meta.main) {
   const out = join(root, "dist/site");
   rmSync(out, { recursive: true, force: true });
@@ -254,10 +258,9 @@ if (import.meta.main) {
   await Promise.all([
     Bun.write(join(out, "index.html"), await page()),
     Bun.write(join(out, "rotala.css"), await styles()),
-    Bun.write(join(out, "site.css"), await read("site/site.css")),
-    // for Cloudflare: where the addresses of the site for Rotala 0.0.x lead now
-    Bun.write(join(out, "_redirects"), await read("site/_redirects")),
-    Bun.write(join(out, "_headers"), await read("site/_headers")),
+    ...readdirSync(join(root, "site")).map((f) =>
+      Bun.write(join(out, f), Bun.file(join(root, "site", f))),
+    ),
   ]);
   console.log(`${out}: ${(await parts()).length} parts, ${themeNames().length} themes`);
 }

@@ -41,6 +41,9 @@ body {
   background: var(--ui-bg);
 }
 .site-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
   margin-right: auto;
   color: inherit;
   font: var(--ui-strong) var(--ui-text-lg) / 1.2 var(--head-font, var(--ui-font));

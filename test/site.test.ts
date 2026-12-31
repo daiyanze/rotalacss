@@ -34,6 +34,13 @@ test("no script, no id twice, no link that leads nowhere", () => {
   expect(links.filter((l) => !l.startsWith("https://") && !ids.includes(l.slice(1)))).toEqual([]);
 });
 
+test("the icons and other files the page asks for are there", async () => {
+  const files = [...html.matchAll(/<(?:link|img)[^>]* (?:href|src)="\/([^"]+)"/g)].map((m) => m[1]);
+  expect(files).toContain("favicon.svg");
+  for (const f of files)
+    expect(await Bun.file(join(import.meta.dir, "../site", f)).exists()).toBe(true);
+});
+
 test("the page round the parts has no colour of its own", async () => {
   const own = await Bun.file(join(import.meta.dir, "../site/site.css")).text();
   expect(own).not.toMatch(/:[^;{}]*?(#[0-9a-f]{3,8}\b|rgb\(|hsl\()/i);
