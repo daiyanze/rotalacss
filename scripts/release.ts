@@ -1,6 +1,6 @@
 /**
- * What a push publishes to npm (.github/workflows/publish.yml). master: the version in package.json, as "latest", when npm does not have it yet.
- * develop: a preview of the version to come, as "preview", at every push. bun scripts/release.ts master|develop says which; --pack <folder> writes
+ * What a push publishes to npm (.github/workflows/publish.yml). main: the version in package.json, as "latest", when npm does not have it yet.
+ * develop: a preview of the version to come, as "preview", at every push. bun scripts/release.ts main|develop says which; --pack <folder> writes
  * the package there too. bun scripts/release.ts notes <version> prints what CHANGES.md says about it, for its GitHub Release.
  * bun run package (bun scripts/release.ts package) only writes the package, with the version in package.json, to dist/npm.
  */
@@ -45,7 +45,7 @@ export function release(
       version = `${next}-preview.${run}`;
     return published.includes(version) ? null : { version, tag: "preview" };
   }
-  if (branch !== "master") throw new Error(`nothing is published from ${branch}`);
+  if (branch !== "main") throw new Error(`nothing is published from ${branch}`);
   const said = splitNotes(notes);
   if (said.next)
     throw new Error(
