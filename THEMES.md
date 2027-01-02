@@ -10,8 +10,8 @@ Three layers, of which two are here:
 <link rel="stylesheet" href="rotalacss/shapes/all.css">     <!-- or data.css: the table, the filters and the charts; ai.css: a talk with a model; or base.css and the ones the page uses -->
 <link rel="stylesheet" href="rotalacss/themes/soft.css">    <!-- the look when no theme is named; every page loads it -->
 <link rel="stylesheet" href="rotalacss/themes/quiet.css">   <!-- the others: only the ones the page uses -->
-<link rel="stylesheet" href="rotalacss/themes/ticket.css">
-<html data-ui="ticket" data-theme="dark" data-density="compact">
+<link rel="stylesheet" href="rotalacss/themes/poster.css">
+<html data-ui="poster" data-theme="dark" data-density="compact">
 ```
 
 All three attributes go on `<html>` or on any element, which then differs from the page around it (give it `class="ui-page"` too, for the

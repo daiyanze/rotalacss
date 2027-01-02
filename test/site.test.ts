@@ -18,7 +18,7 @@ test("every part of HTML.md is there, drawn and as code", async () => {
 });
 
 test("every theme can be picked, and stands beside the others in light and dark", () => {
-  expect(themeNames().length).toBeGreaterThan(4);
+  expect(themeNames().length).toBeGreaterThan(3);
   for (const t of themeNames()) {
     expect(ids).toContain(`theme-${t}`);
     expect(css).toContain(`:root:has(#theme-${t}:checked) {`);
