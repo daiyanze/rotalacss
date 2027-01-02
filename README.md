@@ -16,7 +16,7 @@ bun add rotalacss
 </body>
 ```
 
-- **Shapes** (`shapes/`): one file per component. Load `all.css`, or `base.css` and the ones the page uses.
+- **Shapes** (`shapes/`): one file per component. Load `all.css`, or `base.css` and the ones the page uses. The menus of a game are in `game.css`, which `all.css` leaves out.
 - **Themes** (`themes/`): values only. `soft` is the default; `quiet`, `poster` and `blank` are there too. Each has a light and a dark side.
 - **The HTML of each part**: [HTML.md](HTML.md).
 - **The site**, [rotalacss.com](https://rotalacss.com): every part and every theme on one page, made from these documents. `bun run site` writes it to `dist/site`; there is nothing to serve, open `index.html`.

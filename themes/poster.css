@@ -1,4 +1,4 @@
-/* poster: flat colour and thick ink, after the site of Browsiege. Slanted heavy titles, square corners, windows with a shadow that falls straight down, a yellow main button and a blue for what is chosen. The page brings the typeface of the titles, Smiley Sans, and says font-weight: 400 900 in its @font-face, since it has one weight and a browser would thicken it; without it the sans of the system stands in. light-dark(a, b): a in light, b in dark. */
+/* poster: flat colour and thick ink, after the site of Browsiege. Slanted heavy titles, square corners, windows with a shadow that falls straight down, a yellow main button and a blue for what is chosen. The page brings the typeface of the titles, Smiley Sans, and says font-weight: 400 900 in its @font-face, since it has one weight and a browser would thicken it; without it the sans of the system stands in. light-dark(a, b): a in light, b in dark. The menus of a game (--gm-*) are dark and rounded in both, as they are in the games themselves: a game sets its own ground and main button. */
 [data-ui="poster"] {
   --ui-bg: light-dark(#ffffff, #17151c);
   --ui-surface: light-dark(#fffaf0, #221f29);
@@ -112,4 +112,21 @@
   --prog-r: 0px;
   --face-r: 0px;
   --star-on: light-dark(#b87400, #ffd400);
+  --gm-ground: #141c2e;
+  --gm-ink: #ffffff;
+  --gm-plate: #26324de6;
+  --gm-key: #3b4a70;
+  --gm-on: #ffd23f;
+  --gm-on-ink: #1d0f22;
+  --gm-go: #f0812a;
+  --gm-go-ink: #1d0f22;
+  --gm-cap: #ffe9c7;
+  --gm-cap-ink: #1d0f22;
+  --gm-focus: #ffffff;
+  --gm-edge: none;
+  --gm-r: 9px;
+  --gm-r-in: 7px;
+  --gm-veil: 0.8;
+  --gm-title: 58px;
+  --gm-font: "Smiley Sans", "得意黑", "Smiley Sans Oblique", var(--ui-font);
 }
