@@ -5,6 +5,7 @@
 
 ## 未发布
 
+- 要核对：删掉 `ticket` 和 `newspaper` 主题，它们和 `blank` 太像，只留 `blank`。用到 `themes/ticket.css`、`themes/newspaper.css` 或 `data-ui="ticket"`、`data-ui="newspaper"` 的，换成别的主题；想保留原来样子的，把 0.1.0 里的那个文件复制到自己的项目。类名和变量名没有变。
 - 新增 `poster` 主题，照 Browsiege 网站的样子做：纯色、粗墨线、直角，阴影只往正下方落，主按钮是黄色，选中的是蓝色，有浅色和深色。标题字体得意黑（Smiley Sans）由页面自己加载，`@font-face` 里写 `font-weight: 400 900`；没有它时用系统字体。
 
 ## 0.1.0 · 2026-12-30

@@ -1,4 +1,4 @@
 /* every shape and the default theme, in one layer: a rule of the page's own, .btn { … }, counts over them whatever the order.
-   Another theme goes in the same layer: @import "rotalacss/themes/ticket.css" layer(rotala); */
+   Another theme goes in the same layer: @import "rotalacss/themes/quiet.css" layer(rotala); */
 @import "./shapes/all.css" layer(rotala);
 @import "./themes/soft.css" layer(rotala);
