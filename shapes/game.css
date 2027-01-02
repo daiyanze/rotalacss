@@ -139,6 +139,7 @@
 /* ---- what a key is called: on a cap ---- */
 .gm-cap {
   display: inline-block;
+  box-sizing: border-box;
   flex: none;
   min-width: 27px;
   height: 27px;
