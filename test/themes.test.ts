@@ -59,6 +59,8 @@ const JS_SET = [
   "--split",
   "--swatch",
   "--heat",
+  "--gm-at",
+  "--gm-n",
 ]; // measured by the component, or set beside it from data-c
 
 const values = (css: string) => {
@@ -120,12 +122,18 @@ test("shapes hold no colour of their own and use only variables THEMES.md names"
   expect(parts.filter((v) => !seen.has(v))).toEqual([]);
 });
 
-test("shapes/all.css has every shape, and the smaller sets only shapes there are", async () => {
+/** Left out of all.css: few pages have the menus of a game, and those load the file themselves. */
+const ALONE = ["game"];
+test("shapes/all.css has every shape but those few pages need, and the smaller sets only shapes there are", async () => {
   const of = async (f: string) =>
     [...(await Bun.file(join(root, "shapes", f)).text()).matchAll(/@import "\.\/(.+)\.css"/g)].map(
       (m) => m[1],
     );
-  expect((await of("all.css")).sort()).toEqual(Object.keys(shapes).sort());
+  expect((await of("all.css")).sort()).toEqual(
+    Object.keys(shapes)
+      .filter((f) => !ALONE.includes(f))
+      .sort(),
+  );
   for (const f of ["data.css", "ai.css"])
     expect((await of(f)).filter((x) => !shapes[x])).toEqual([]);
 });
